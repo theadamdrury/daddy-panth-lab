@@ -1,0 +1,4 @@
+Official League of Legends position icons.
+Source (Community Dragon mirror of Riot rcp-fe-lol-static-assets), pulled 2026-12-05:
+https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-static-assets/global/default/svg/position-{top,jungle,middle,bottom,utility}.svg
+Cleaned: dropped the glow.css xml-stylesheet, size attributes and gold fills; fills are currentColor so the lab can tint them white/grey. Path data is unchanged.

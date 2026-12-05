@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# Verify / Link runtime (recreated by the suites)
+*.log
+verify/v3/ctl.json
+verify/v3/ctl.tmp
+verify/v3/hits.log
+verify/v3/pwsh.log
+verify/v3/pwsh_e2e.log
+verify/v3/dbg.log
+verify/v3/Daddy Panth Link/
+verify/v3/Daddy Panth Link E2E/
+verify/v3/e2e_shots/
+verify/verify_results.json
+verify/verify_charts.json
+verify/v3/verify_v3_results.json
+verify/v3/link_test_results.json
+verify/v3/e2e_results.json
+
+# Local secrets (none are required; never add any)
+.env
+.env.*

@@ -1,0 +1,43 @@
+/* ===== v3.3 broadcast cards: tall loading-screen portraits, role glyphs, name rows =====
+   Flat, sharp, high contrast. Red (#fe341c) = our side, cool blue (#5b9dff) = enemy side. No glow, no rainbow, no heavy shadow. */
+:root{--dp-ours:#fe341c;--dp-theirs:#5b9dff;--dp-ink:#f2f3f5;--dp-mut:#8d9198;--dp-line:#24272c;--dp-bg:#030405}
+.dpa{position:relative;display:block;overflow:hidden;background:#0b0c0e;flex:none}
+.dpa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block;max-width:none;border-radius:0!important}
+.dpa.empty{background:repeating-linear-gradient(135deg,#0a0b0d 0 6px,#07080a 6px 12px)}
+.dpa.noimg::after{content:"";position:absolute;inset:0;background:#0f1114}
+/* role glyph (thin white) */
+.dpg{width:18px;height:18px;display:block;fill:currentColor;color:#f2f3f5;flex:none;overflow:visible}
+.dpg .active{fill:currentColor}
+/* tall card */
+.dpc{position:relative;display:block;aspect-ratio:1/2.4;overflow:hidden;background:#0b0c0e;color:#fff;min-width:0}
+.dpc .dpa{position:absolute;inset:0;width:100%;height:100%}
+.dpc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.72));pointer-events:none}
+.dpc-tx{position:absolute;left:8px;top:30px;bottom:10px;z-index:2;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;overflow:hidden}
+.dpc-tx b,.dpc-tx small{display:block;max-height:100%;overflow:hidden;text-overflow:ellipsis}
+.dpc-tx b{font:800 15px/1 "Inter Tight",sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#fff;margin-block-end:6px}
+.dpc-tx small{font:600 9px/1 "Inter Tight",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.62)}
+.dpc-tag{position:absolute;z-index:2;top:6px;right:6px;font:700 8.5px/1 "Inter Tight",sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;padding:3px 4px;background:#000;color:#fff}
+.dpc.ours .dpc-tag{background:var(--dp-ours)}
+.dpc.theirs .dpc-tag{background:var(--dp-theirs);color:#020306}
+.dpc::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:3;background:transparent}
+.dpc.me::before{background:var(--dp-ours)}
+.dpc.lane::before{background:var(--dp-theirs)}
+.dpc.empty{background:linear-gradient(180deg,#0e1013,#08090b)}
+.dpc.empty::after{display:none}
+.dpc .dpe{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 0 0;overflow:hidden}
+.dpc .dpe b{font:700 8.5px/1 "Inter Tight",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#4d5158}
+.dpc .dpe .sil{width:78%;height:auto;display:block;fill:#15181c}
+.dpc.dim .dpa img{filter:saturate(.55) brightness(.62)}
+.dpc.sm{width:54px}.dpc.sm .dpc-tx,.dpc.sm .dpc-tag{display:none}
+.dpc.sm.me::before,.dpc.sm.lane::before{height:2px}
+/* name row (photo 3): small champ label over bold name, splash thumbnail behind */
+.dpr{position:relative;display:inline-flex;flex-direction:column;justify-content:center;gap:2px;min-width:132px;min-height:34px;padding:4px 44px 4px 10px;overflow:hidden;background:#0b0c0e;border-left:3px solid var(--dp-line);vertical-align:middle}
+.dpr.theirs{border-left-color:var(--dp-theirs)}.dpr.ours{border-left-color:var(--dp-ours)}
+.dpr .dpa{position:absolute;right:0;top:0;bottom:0;width:62%}
+.dpr .dpa img{object-position:50% 18%;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.dpr small{position:relative;font:600 8.5px/1 "Inter Tight",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a6aab1}
+.dpr b{position:relative;font:800 13px/1.05 "Inter Tight",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+/* light mode inverts the page and re-inverts pictures; keep that when a card dims */
+html.v2light .dpc.dim .dpa img,html.v2light-img .dpc.dim .dpa img{filter:invert(1) hue-rotate(180deg) saturate(.55) brightness(.62)}
+html.v2light .dp-ban img,html.v2light-img .dp-ban img{filter:invert(1) hue-rotate(180deg) grayscale(1) brightness(.78)}
+html.v2light .dp-side.theirs .dpc[data-c]:hover .dpa img{filter:invert(1) hue-rotate(180deg) brightness(1.1)}

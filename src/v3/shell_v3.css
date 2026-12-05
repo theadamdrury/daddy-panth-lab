@@ -1,0 +1,10 @@
+.v3tb i.v3sw{width:18px;height:10px;border:1px solid #3a3e44;background:none;border-radius:6px!important;position:relative}
+.v3tb i.v3sw::after{content:"";position:absolute;left:1px;top:1px;width:6px;height:6px;background:#6c7077;border-radius:50%!important;transition:left .2s,background .2s}
+.v3tb i.v3sw.on{border-color:#5b9dff}.v3tb i.v3sw.on::after{left:9px;background:#5b9dff}
+.v3tb[hidden]{display:none}
+.v3kl{border-left:2px solid #ff5c35}
+.v3kl .rt button{background:none;border:0;color:#5b9dff;font:500 10px/1 var(--f-mono,ui-monospace,monospace);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:0}
+.v3klr{margin:9px 0 0}.v3klr>div{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:#d9dbe0}
+.v3klr b{font:500 15px/1 var(--f-mono,ui-monospace,monospace);color:#f2f3f5}.v3klr.kill b{color:#ff5c35}
+.v3klr i{display:block;height:3px;background:#1a1c20;margin-top:5px}.v3klr i u{display:block;height:100%;background:#5b9dff}.v3klr.kill i u{background:#ff5c35}
+.v3kl small{display:block;margin-top:9px;color:#6c7077;font:400 10.5px/1.4 var(--f-mono,ui-monospace,monospace)}

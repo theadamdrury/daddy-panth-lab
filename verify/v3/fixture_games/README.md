@@ -1,0 +1,1 @@
+Slim Link-shaped records generated from the synthetic fixtures (not real match history). Used by verify_v3.py Coach checks. Regenerated when you run link_test.py, or kept here so verify_v3.py can run on its own.
